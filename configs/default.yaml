@@ -1,0 +1,48 @@
+data:
+  data_dir: ./data/mitbih
+  segment_length: 360          # samples per beat (1 s at 360 Hz)
+  num_leads: 1                 # MLII lead only
+  test_size: 0.20
+  val_size: 0.10
+  random_seed: 42
+  num_workers: 4
+  pin_memory: true
+
+model:
+  in_channels: 1
+  num_classes: 5               # AAMI classes: N, S, V, F, Q
+  # Multi-Scale TCN
+  tcn_out_channels: 128        # per-branch output channels
+  tcn_dilations: [1, 2, 4, 8] # parallel dilation rates
+  tcn_kernel_size: 7
+  tcn_dropout: 0.1
+  se_reduction: 16             # Squeeze-and-Excitation reduction ratio
+  # Transformer Encoder
+  d_model: 512                 # TCN branches * tcn_out_channels
+  nhead: 8
+  num_transformer_layers: 2
+  dim_feedforward: 1024
+  transformer_dropout: 0.1
+  # Classifier
+  classifier_dropout: 0.3
+
+training:
+  epochs: 100
+  batch_size: 512
+  learning_rate: 1.0e-3
+  weight_decay: 1.0e-4
+  focal_gamma: 2.0
+  label_smoothing: 0.1
+  grad_clip: 1.0
+  mixed_precision: true        # torch.cuda.amp
+
+scheduler:
+  type: cosine_warm_restarts
+  T_0: 10
+  T_mult: 2
+  eta_min: 1.0e-6
+
+callbacks:
+  early_stopping_patience: 20
+  checkpoint_dir: ./checkpoints
+  log_dir: ./runs

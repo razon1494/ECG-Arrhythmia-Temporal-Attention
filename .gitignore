@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.env
+.venv
+venv/
+*.log
+checkpoints/
+data/mitbih/
+runs/
+.ipynb_checkpoints/
+*.pt
+*.pth

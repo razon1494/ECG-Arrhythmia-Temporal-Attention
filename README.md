@@ -199,4 +199,4 @@ python scripts/evaluate.py \
 
 **Mohammad Arifur Rahman**
 M.S. Computer Science, Anderson University, SC  
-[GitHub](https://github.com/razon1494) · [LinkedIn](https://linkedin.com/in/arifur-rahman123) · [Portfolio](https://arifur-rahman-profile.web.app)
+[GitHub](https://github.com/razon1494) · [LinkedIn](https://linkedin.com/in/arifur-rahman123) · [Portfolio](https://ari-fur.com)
